@@ -19,9 +19,14 @@ async function TotalContents() {
   await connection();
   const total = await getTotalContents();
 
-  return total
-    ? <><strong>{total.toLocaleString("pt-BR")}</strong> conteúdos publicados no TabNews</>
-    : "Total de conteúdos indisponível no momento";
+  return total ? (
+    <>
+      <strong>{total.toLocaleString("pt-BR")}</strong> conteúdos publicados no
+      TabNews
+    </>
+  ) : (
+    "Total de conteúdos indisponível no momento"
+  );
 }
 
 export default function Home() {
